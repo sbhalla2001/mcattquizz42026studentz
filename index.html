@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy 25th Birthday! ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+#passwordScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#passwordInput{
+font-size:25px;
+padding:10px;
+border-radius:10px;
+border:none;
+text-align:center;
+}
+
+.loveletter{
+font-family:  "Georgia", serif;
+font-size:25px;
+max-width:750px;
+margin:60px auto;
+line-height:1.7;
+color:#5a0000;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+text-align:left;
+}
+
+body{
+font-family: "Georgia", serif;
+font-size:25px;
+background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+text-align:center;
+margin:0;
+padding:0;
+overflow-x:hidden;
+}
+
+.container{
+padding:60px 20px;
+}
+
+h1{
+font-size:60px;
+color:white;
+font-family:'Serif';
+}
+
+.message{
+color:red;
+font-size:35px;
+max-width:600px;
+margin:auto;
+margin-top:60px;
+font-family: "Georgia", serif;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:40px;
+animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+/* POLAROID GALLERY */
+
+.gallery{
+margin-top:60px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:30px;
+}
+
+.polaroid{
+background:white;
+padding:15px 15px 40px 15px;
+width:220px;
+border:2px solid black;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+transform:rotate(-3deg);
+transition:0.35s ease;
+}
+
+.polaroid:nth-child(even){
+transform:rotate(3deg);
+}
+
+.polaroid:hover{
+transform:rotate(0deg) scale(1.08);
+z-index:10;
+}
+
+.polaroid img{
+width:100%;
+border:2px solid #eee;
+}
+
+.caption{
+text-align:center;
+margin-top:15px;
+margin-bottom:20px;
+font-size:20px;
+font-family:'American Typewriter';
+}
+
+/* BUTTON */
+
+button{
+margin-top:50px;
+padding:15px 30px;
+font-size:30px;
+font-family:'American Typewriter';
+border:5px;
+border-radius:15px;
+background:white;
+cursor:pointer;
+}
+
+#surprise{
+display:none;
+margin-top:40px;
+font-size:40px;
+color:white;
+}
+
+/* CONFETTI */
+
+.confetti{
+position:fixed;
+width:20px;
+height:20px;
+background:red;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+
+<h2>Enter Password </h2>
+
+<input type="password" id="passwordInput" placeholder="Password">
+
+<br><br>
+
+<button onclick="checkPassword()">Enter</button>
+
+<p id="wrongPassword" style="color:red; display:none;">Wrong password!</p>
+
+</div>
+
+<div class="container">
+
+<h1>Happy Birthday!! ❤️</h1>
+
+</p>
+
+<div class="gallery">
+
+<div class="polaroid">
+<img src="photo1.jpeg">
+<p class="caption">swimoween!</p>
+</div>
+
+<div class="polaroid">
+<img src="photo2.JPG">
+<p class="caption">one year!!</p>
+</div>
+
+<div class="polaroid">
+<img src="photo3.jpeg">
+<p class="caption">swim takes SF part 1!</p>
+</div>
+
+<div class="polaroid">
+<img src="photo4.jpeg">
+<p class="caption">crushing on you at lab :)</p>
+</div>
+
+
+<div class="polaroid">
+<img src="photo6.JPG">
+<p class="caption">swimbnb!</p>
+</div>
+
+</div>
+
+<p class="message" id="typedMessage"></p>
+
+<p>
+<p class="loveletter">
+You're officially 25!! Since you came into my life two years ago, you have made everything in my life better. From the way you make me laugh, the way you analyze the melodies in the songs that we listen to and give me the best shit talk, to the way you can make the best of every situation.
+</p>
+
+<p class="loveletter">
+My love, there is no one more perfect for me than you. You've had to endure such a great amount of stress in this past year and you have grown so much from it. I am so appreciative of the grace you show in moments of high pressure and it makes me so so grateful I have a partner with such resilience and great character.
+</p>
+
+<p class="loveletter">
+I want you to know that every action you have taken, every position you are in, and every challenge you've had has only made me more and more prideful to have you by my side in this lifetime. You are exceptional in all of your roles because you show up as your most authentic, kind, and thoughtful self, and that's just who you are.
+</p>
+
+<p class="loveletter">
+I could not be prouder of the person that you are today and 25 is just the beginning. I am so lucky to be blessed with you :) I cannot wait to celebrate with you jaanu!!
+</p>
+
+<p class="loveletter">
+I love you mucho!!
+</p>
+
+<p>
+<button onclick="showMessage()">Click here!</button>
+
+<p id="surprise">
+your official coupon for a head massage!
+i love you :)
+</p>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+const password = "2026quizz";
+
+let entered = document.getElementById("passwordInput").value;
+
+if(entered === password){
+
+document.getElementById("passwordScreen").style.display="none";
+
+/* start all the magic */
+
+createConfetti();
+typeMessage();
+
+}else{
+
+document.getElementById("wrongPassword").style.display="block";
+
+}
+
+}
+
+const messageText = "Happy 25th Birthday Meri Jaan <3";
+
+let index = 0;
+
+function typeMessage(){
+
+if(index < messageText.length){
+
+document.getElementById("typedMessage").innerHTML += messageText.charAt(index);
+
+index++;
+
+setTimeout(typeMessage,100);
+
+}
+
+}
+
+function createHearts(){
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},3000);
+
+}
+
+}
+
+/* surprise message */
+
+function showMessage(){
+document.getElementById("surprise").style.display="block";
+createHearts();
+}
+
+/* confetti generator */
+
+function createConfetti(){
+for(let i=0;i<120;i++){
+
+let confetti=document.createElement("div");
+confetti.classList.add("confetti");
+
+confetti.style.left=Math.random()*100+"vw";
+confetti.style.backgroundColor=`hsl(${Math.random()*360},70%,60%)`;
+
+confetti.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+confetti.remove();
+},5000);
+
+}
+}
+document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+if (event.key === "Enter") {
+checkPassword();
+}
+});
+
+</script>
+
+</body>
+</html>
